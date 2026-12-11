@@ -52,13 +52,28 @@ python3 scripts/generate.py --handle @yourhandle --anonymize --out my-wrapped.ht
 
 1. Fork or clone this repo and run `python3 scripts/generate.py --handle @yourhandle` (it updates `index.html` in place).
 2. Commit and push `index.html` to your own GitHub repository on `main`.
-3. In your repo, go to **Settings → Pages → Build and deployment → Deploy from a branch**, pick `main` and `/ (root)`, and save.
+3. In your repo, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+
+The included workflow ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)) runs on every push to `main`: it renders a fresh 1200×630 Open Graph image from your stats, injects the `og:image` / `twitter:image` tags with your Pages URL, and deploys the site.
 
 Or with the GitHub CLI:
 
 ```bash
 gh repo create antigravity-wrapped-2026 --public --source . --remote origin --push
 ```
+
+---
+
+## Open Graph Image
+
+`scripts/build-og.mjs` (Node 22+, zero npm dependencies) reads the `DATA` block from `index.html`, renders a share card with headless Chrome, and writes the deployable site to `_site/`:
+
+```bash
+node scripts/build-og.mjs --base-url https://you.github.io/antigravity-wrapped-2026
+open _site/og.png
+```
+
+Set `CHROME_PATH` if Chrome isn't auto-detected. In CI, the image URL is cache-busted with the commit SHA so social previews refresh after each push.
 
 ---
 
