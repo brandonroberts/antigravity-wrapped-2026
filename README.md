@@ -41,6 +41,7 @@ open index.html
 | `--brain-dir /path/to/brain` | Custom path to your Antigravity `brain` directory |
 | `--out my-wrapped.html` | Write to a separate file instead of overwriting `index.html` |
 | `--site-url https://...` | Include your deployed URL in the copyable text summary |
+| `--twitter @you` | Adds `twitter:site` / `twitter:creator` tags so X credits your account on the card |
 
 Example with privacy redaction:
 

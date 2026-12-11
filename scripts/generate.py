@@ -276,7 +276,7 @@ def choose_archetype(median_words, leverage, subagents, peak_hour, top_lang, top
     )
 
 
-def analyze(brain_dir: Path, tz, tz_label: str, handle: str, year_filter: int, anonymize: bool, site_url: str):
+def analyze(brain_dir: Path, tz, tz_label: str, handle: str, year_filter: int, anonymize: bool, site_url: str, twitter_handle: str = ""):
     if not brain_dir.exists():
         raise FileNotFoundError(f"Antigravity brain directory not found: {brain_dir}")
 
@@ -671,6 +671,7 @@ def analyze(brain_dir: Path, tz, tz_label: str, handle: str, year_filter: int, a
     return {
         "year": display_year,
         "handle": handle,
+        "twitterHandle": f"@{twitter_handle.lstrip('@')}" if twitter_handle else "",
         "timezone": tz_label,
         "siteUrl": site_url,
         "period": period_str,
@@ -796,6 +797,7 @@ def main():
     parser.add_argument("--tz", default="", help="IANA timezone (e.g. America/Chicago, America/New_York, UTC). Defaults to local system time.")
     parser.add_argument("--year", type=int, default=0, help="Filter transcripts to a specific year (0 = all time)")
     parser.add_argument("--site-url", default="", help="Optional deployed URL to include in the shareable text summary")
+    parser.add_argument("--twitter", default="", help="Optional X/Twitter handle for twitter:site / twitter:creator card tags (e.g. @yourhandle)")
     parser.add_argument("--anonymize", action="store_true", help="Redact project names, session titles, and verbatim prompt quotes")
     parser.add_argument("--template", default=str(repo_root / "index.html"), help="HTML template path")
     parser.add_argument("--out", default=str(repo_root / "index.html"), help="Output HTML path (defaults to index.html)")
@@ -811,6 +813,7 @@ def main():
         year_filter=args.year,
         anonymize=args.anonymize,
         site_url=args.site_url,
+        twitter_handle=args.twitter,
     )
 
     out_path = Path(args.out).expanduser()

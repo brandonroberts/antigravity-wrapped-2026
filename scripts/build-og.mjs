@@ -298,9 +298,9 @@ function renderOgHtml(D) {
 </html>`;
 }
 
-function injectMeta(html, { imageUrl, pageUrl, alt }) {
+function injectMeta(html, { imageUrl, pageUrl, alt, twitterHandle }) {
   // Remove any previously injected image/url tags so the build is idempotent
-  let out = html.replace(/[ \t]*<meta (?:property|name)="(?:og:image(?::[a-z]+)?|og:url|twitter:image(?::[a-z]+)?)"[^>]*>\r?\n?/g, "");
+  let out = html.replace(/[ \t]*<meta (?:property|name)="(?:og:image(?::[a-z]+)?|og:url|twitter:(?:image(?::[a-z]+)?|site|creator))"[^>]*>\r?\n?/g, "");
   const tags = [
     pageUrl ? `<meta property="og:url" content="${esc(pageUrl)}" />` : "",
     `<meta property="og:image" content="${esc(imageUrl)}" />`,
@@ -308,6 +308,8 @@ function injectMeta(html, { imageUrl, pageUrl, alt }) {
     `<meta property="og:image:height" content="${HEIGHT}" />`,
     `<meta property="og:image:alt" content="${esc(alt)}" />`,
     `<meta name="twitter:image" content="${esc(imageUrl)}" />`,
+    twitterHandle ? `<meta name="twitter:site" content="${esc(twitterHandle)}" />` : "",
+    twitterHandle ? `<meta name="twitter:creator" content="${esc(twitterHandle)}" />` : "",
   ]
     .filter(Boolean)
     .map((t) => `  ${t}\n`)
@@ -353,7 +355,9 @@ async function main() {
   // Write site files
   const imageUrl = `${baseUrl}og.png?v=${version}`;
   const alt = `Antigravity Wrapped ${DATA.year} for ${DATA.handle}: ${DATA.tokens?.totalM} tokens, ${DATA.totalSessions} sessions, ${DATA.toolCalls} tool calls`;
-  writeFileSync(join(outDir, "index.html"), injectMeta(html, { imageUrl, pageUrl: baseUrl, alt }), "utf8");
+  const rawTwitter = String(DATA.twitterHandle || "").trim().replace(/^@?/, "");
+  const twitterHandle = rawTwitter ? `@${rawTwitter}` : "";
+  writeFileSync(join(outDir, "index.html"), injectMeta(html, { imageUrl, pageUrl: baseUrl, alt, twitterHandle }), "utf8");
   writeFileSync(join(outDir, ".nojekyll"), "");
 
   console.log(`Site built -> ${outDir}`);
