@@ -127,25 +127,6 @@
       </div>
     </header>
 
-    <!-- Top Quick Prompt Banner (Option 1) -->
-    <section aria-label="Make your own Antigravity Wrapped" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2.5 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">Make Your Own</span>
-          <span class="text-sm font-bold">Paste this prompt into Antigravity</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="top-copy-prompt-btn" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer">
-            Copy Prompt
-          </button>
-          <button id="top-more-options-btn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">
-            CLI &amp; Privacy Options
-          </button>
-        </div>
-      </div>
-      <pre id="top-prompt-text" class="text-xs font-mono whitespace-pre-wrap rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3.5 py-2.5 text-[var(--foreground)] leading-relaxed">Create my own Antigravity Wrapped from my local usage history in ~/.gemini/antigravity/brain, modeled after https://github.com/brandonroberts/antigravity-wrapped-2026. Analyze my sessions, tokens, models, peak hours, top projects, marathons, prompting DNA, subagents, MCP tools, and skills, and build an interactive HTML dashboard I can view and optionally deploy to GitHub Pages.</pre>
-    </section>
-
     <!-- Story Mode Container -->
     <section id="story-view" class="space-y-4">
       <div id="story-progress" class="grid grid-cols-8 gap-1.5" role="tablist" aria-label="Wrapped slides"></div>
@@ -173,6 +154,25 @@
 
     <!-- Full Dashboard Mode Container -->
     <section id="all-view" class="hidden space-y-6"></section>
+
+    <!-- Quick Prompt Banner (Option 1) -->
+    <section aria-label="Make your own Antigravity Wrapped" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2.5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">Make Your Own</span>
+          <span class="text-sm font-bold">Paste this prompt into Antigravity</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="top-copy-prompt-btn" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer">
+            Copy Prompt
+          </button>
+          <button id="top-more-options-btn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">
+            CLI &amp; Privacy Options
+          </button>
+        </div>
+      </div>
+      <pre id="top-prompt-text" class="text-xs font-mono whitespace-pre-wrap rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-3.5 py-2.5 text-[var(--foreground)] leading-relaxed">Create my own Antigravity Wrapped from my local usage history in ~/.gemini/antigravity/brain, modeled after https://github.com/brandonroberts/antigravity-wrapped-2026. Analyze my sessions, tokens, models, peak hours, top projects, marathons, prompting DNA, subagents, MCP tools, and skills, and build an interactive HTML dashboard I can view and optionally deploy to GitHub Pages.</pre>
+    </section>
 
     <footer class="pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
       <span id="footer-meta"></span>
