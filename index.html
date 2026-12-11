@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Antigravity Wrapped 2026 · @BrandonRobertsDev</title>
-  <meta name="description" content="Antigravity Wrapped 2026 for @BrandonRobertsDev — 606.8M tokens, 40 sessions, 9,222 steps, 5,463 tool calls, and 22 subagents." />
+  <meta name="description" content="Interactive Antigravity Wrapped usage dashboard — sessions, tokens, models, peak hours, prompting DNA, subagents, and MCPs." />
   <meta property="og:title" content="Antigravity Wrapped 2026 · @BrandonRobertsDev" />
   <meta property="og:description" content="606.8M tokens processed, 95.0% cache efficiency, 24.8 tool calls per prompt, and 22 orchestrated subagents." />
   <meta property="og:type" content="website" />
@@ -94,7 +94,7 @@
 <body class="text-[var(--foreground)] antialiased min-h-screen">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-5">
 
-    <!-- Top Header & Mode Switcher -->
+    <!-- Top Header & Controls -->
     <header class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-10 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">
@@ -102,14 +102,17 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-base sm:text-lg font-bold tracking-tight">Antigravity Wrapped 2026</h1>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Oct 2 – Dec 11</span>
+            <h1 id="header-title" class="text-base sm:text-lg font-bold tracking-tight">Antigravity Wrapped 2026</h1>
+            <span id="header-period" class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium"></span>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)]">@BrandonRobertsDev · 40 sessions · 9,222 steps · 606.8M tokens</p>
+          <p id="header-meta" class="text-xs text-[var(--muted-foreground)]"></p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="open-diy-modal" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer">
+          Make Your Own
+        </button>
         <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 text-xs">
           <button id="mode-story" type="button" class="px-3 py-1.5 rounded-md font-medium transition-colors cursor-pointer">
             Story Mode
@@ -126,15 +129,13 @@
 
     <!-- Story Mode Container -->
     <section id="story-view" class="space-y-4">
-      <!-- Story Progress Bar -->
       <div id="story-progress" class="grid grid-cols-8 gap-1.5" role="tablist" aria-label="Wrapped slides"></div>
 
-      <!-- Slide Navigation Row -->
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2 text-[var(--muted-foreground)]">
           <span id="slide-counter" class="font-mono tabular-nums font-semibold text-[var(--foreground)]">01 / 08</span>
           <span>·</span>
-          <span id="slide-label" class="font-medium">The Big Picture</span>
+          <span id="slide-label" class="font-medium">Big Picture</span>
         </div>
         <div class="flex items-center gap-2">
           <button id="btn-prev" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-[var(--foreground)] font-medium transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
@@ -146,10 +147,8 @@
         </div>
       </div>
 
-      <!-- Active Slide Canvas -->
       <main id="slide-stage" class="slide-enter"></main>
 
-      <!-- Quick Slide Pills -->
       <nav id="slide-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 pb-1" aria-label="Jump to section"></nav>
     </section>
 
@@ -157,15 +156,95 @@
     <section id="all-view" class="hidden space-y-6"></section>
 
     <footer class="pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-      <span>Generated from local Antigravity transcripts (Oct 2 – Dec 11, 2026 · America/Chicago)</span>
-      <span>Tip: Use ← / → arrow keys in Story Mode</span>
+      <span id="footer-meta"></span>
+      <div class="flex items-center gap-3">
+        <button id="footer-diy-btn" type="button" class="text-[var(--foreground)] hover:underline font-medium cursor-pointer">Create your own Wrapped →</button>
+        <a href="https://github.com/brandonroberts/antigravity-wrapped-2026" target="_blank" rel="noopener noreferrer" class="hover:underline">GitHub</a>
+      </div>
     </footer>
+  </div>
 
+  <!-- Make Your Own Modal -->
+  <div id="diy-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="diy-modal-title">
+    <div id="diy-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-xs"></div>
+    <div class="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1">
+          <span class="inline-flex items-center text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+            OPEN SOURCE · 100% LOCAL
+          </span>
+          <h2 id="diy-modal-title" class="text-xl font-bold tracking-tight">Make Your Own Antigravity Wrapped</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Everything runs locally against your own <code class="font-mono text-[var(--code-foreground)]">~/.gemini/antigravity/brain</code> transcripts — nothing is uploaded unless you deploy it.</p>
+        </div>
+        <button id="close-diy-modal" type="button" aria-label="Close modal" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-semibold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Option 1: Paste Prompt into Antigravity -->
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-bold">Option 1: One-Prompt inside Antigravity (Fastest)</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Paste this prompt directly into a new Antigravity chat.</div>
+          </div>
+          <button id="copy-prompt-btn" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 cursor-pointer">
+            Copy Prompt
+          </button>
+        </div>
+        <pre id="diy-prompt-text" class="text-xs font-mono whitespace-pre-wrap rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-3 text-[var(--foreground)] leading-relaxed">Create my own Antigravity Wrapped from my local usage history in ~/.gemini/antigravity/brain, modeled after https://github.com/brandonroberts/antigravity-wrapped-2026. Analyze my sessions, tokens, models, peak hours, top projects, marathons, prompting DNA, subagents, MCP tools, and skills, and build an interactive HTML dashboard I can view and optionally deploy to GitHub Pages.</pre>
+      </div>
+
+      <!-- Option 2: Run the Local CLI Generator -->
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-bold">Option 2: Run the Zero-Dependency CLI Generator</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Uses Python 3 stdlib only. Add <code class="font-mono text-[var(--code-foreground)]">--anonymize</code> to redact private project names & quotes.</div>
+          </div>
+          <button id="copy-cli-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-xs font-semibold cursor-pointer">
+            Copy Commands
+          </button>
+        </div>
+        <pre id="diy-cli-text" class="text-xs font-mono overflow-x-auto rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-3 text-[var(--foreground)] leading-relaxed">git clone https://github.com/brandonroberts/antigravity-wrapped-2026.git my-antigravity-wrapped
+cd my-antigravity-wrapped
+python3 scripts/generate.py --handle @yourhandle
+open index.html</pre>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          Want to publish yours too? Push to your own GitHub repo and enable <strong>Settings → Pages → Deploy from branch (main / root)</strong>.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+        <a href="https://github.com/brandonroberts/antigravity-wrapped-2026" target="_blank" rel="noopener noreferrer" class="font-semibold hover:underline" style="color: var(--primary)">
+          View template repo & generator script on GitHub ↗
+        </a>
+        <button id="close-diy-footer" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium cursor-pointer">
+          Done
+        </button>
+      </div>
+    </div>
   </div>
 
   <script>
+    /* WRAPPED_DATA_START */
     const DATA = {
+      year: 2026,
+      handle: "@BrandonRobertsDev",
+      timezone: "America/Chicago",
+      siteUrl: "https://brandonroberts.github.io/antigravity-wrapped-2026/",
       period: "Oct 2 – Dec 11, 2026",
+      heroSubtitle: "From Angular compiler internals and TanStack Start packages to inventing an AI-native UI framework from scratch and automating X/Twitter scouting — here is your year in Antigravity.",
+      projectsSubtitle: "AnalogJS and Lattice UI drove 82% of all main-session engineering steps.",
+      rhythmSubtitle: "The Afternoon Accelerator: 52.3% of all activity happens between 12 PM and 4 PM — with zero overnight 2 AM sessions and zero Saturdays.",
+      promptSubtitle: "Ultra-terse, decisive, high-leverage. You don't write essays — you steer agents with surgical 5-word commands.",
+      stackSubtitle: "Gemini 4 Neon (High) carried 64.8% of turns, TypeScript claimed 67.6% of file operations, and pnpm + git ruled your terminal.",
+      fleetSubtitle: "You didn't just chat with one agent — you orchestrated 22 specialist subagents, 249 MCP tool calls, and 23 automated X/Twitter scouting runs.",
+      archetype: {
+        name: "The High-Leverage Framework Architect",
+        description: "You treat Antigravity like a full engineering org: concise 5-word directives, relentless benchmarking (\"faster\"), parallel subagent squads, custom repo skills, and autonomous browser verification — all packed neatly into focused afternoon sprints.",
+        automationLabel: "23 YouTube X Scout runs"
+      },
       totalSessions: 40,
       mainConvs: 17,
       subagentRuns: 22,
@@ -180,7 +259,10 @@
       activeDays: 15,
       longestStreak: 6,
       streakRange: "Dec 6 – Dec 11",
-      busiestDay: { date: "Thu, Dec 3", steps: 2531, prompts: 60 },
+      peakHour: { h: 14, label: "2:00 PM", shortLabel: "2 PM", steps: 1652, prompts: 38 },
+      powerDay: "Thu",
+      powerDayFull: "Thursday",
+      busiestDay: { date: "Dec 3", steps: 2531, prompts: 60 },
       tokens: {
         total: 606832630,
         totalM: "606.8M",
@@ -199,7 +281,7 @@
           convs: 5,
           steps: 3716,
           tools: 2208,
-          tokensM: 264.2,
+          tokensM: "264.2M",
           prompts: 89,
           color: "var(--chart-1)",
           highlights: "TanStack Angular Router & Start packages, Angular NGP + TS7 fastCompile benchmarks, repo agent rules & custom ship-it skill, GitHub CI audit."
@@ -210,7 +292,7 @@
           convs: 4,
           steps: 3053,
           tools: 1875,
-          tokensM: 212.7,
+          tokensM: "212.7M",
           prompts: 102,
           color: "var(--chart-2)",
           highlights: "Born from a Dec 2 thesis ('AI needs a new UI framework'). Built hybrid DOM/Display-List runtime, AOT compiler, BFS formal prover, SSR hydration, EffectUI/Solid 2.0 comparisons, plus 3D Basketball, Linear, Airtable & HN clones."
@@ -221,7 +303,7 @@
           convs: 2,
           steps: 867,
           tools: 494,
-          tokensM: 72.5,
+          tokensM: "72.5M",
           prompts: 36,
           color: "var(--chart-3)",
           highlights: "Channel rebuild schedule around full-time work & family routines, plus an automated Chrome-powered X/Twitter scout logging fresh OSS & agentic coding leads."
@@ -232,7 +314,7 @@
           convs: 4,
           steps: 488,
           tools: 290,
-          tokensM: 22.9,
+          tokensM: "22.9M",
           prompts: 11,
           color: "var(--chart-4)",
           highlights: "Angular port visual parity checks, MCP origin redirect fix, private @brandontroberts/sync-fork package, and inbox cleanup."
@@ -243,7 +325,7 @@
           convs: 2,
           steps: 149,
           tools: 73,
-          tokensM: 5.2,
+          tokensM: "5.2M",
           prompts: 6,
           color: "var(--chart-5)",
           highlights: "Solid 2.0 RC Android PWA + Mac Bridge for Apple Family Downtime, and an AI-powered meme search engine blueprint."
@@ -321,21 +403,21 @@
         { day: "Sun", steps: 220 }
       ],
       dailyTimeline: [
-        { d: "Oct 2", steps: 77 },
-        { d: "Oct 23", steps: 1267 },
-        { d: "Nov 12", steps: 146 },
-        { d: "Nov 25", steps: 130 },
-        { d: "Nov 30", steps: 1876 },
-        { d: "Dec 1", steps: 519 },
-        { d: "Dec 2", steps: 999 },
-        { d: "Dec 3", steps: 2531 },
-        { d: "Dec 4", steps: 2 },
-        { d: "Dec 6", steps: 220 },
-        { d: "Dec 7", steps: 51 },
-        { d: "Dec 8", steps: 455 },
-        { d: "Dec 9", steps: 452 },
-        { d: "Dec 10", steps: 424 },
-        { d: "Dec 11", steps: 73 }
+        { d: "Oct 2", steps: 77, streak: false },
+        { d: "Oct 23", steps: 1267, streak: false },
+        { d: "Nov 12", steps: 146, streak: false },
+        { d: "Nov 25", steps: 130, streak: false },
+        { d: "Nov 30", steps: 1876, streak: false },
+        { d: "Dec 1", steps: 519, streak: false },
+        { d: "Dec 2", steps: 999, streak: false },
+        { d: "Dec 3", steps: 2531, streak: false },
+        { d: "Dec 4", steps: 2, streak: false },
+        { d: "Dec 6", steps: 220, streak: true },
+        { d: "Dec 7", steps: 51, streak: true },
+        { d: "Dec 8", steps: 455, streak: true },
+        { d: "Dec 9", steps: 452, streak: true },
+        { d: "Dec 10", steps: 424, streak: true },
+        { d: "Dec 11", steps: 73, streak: true }
       ],
       promptDna: {
         medianWords: 5,
@@ -344,6 +426,7 @@
         oneWordPct: 17.3,
         shortCount: 113,
         shortPct: 51.4,
+        signatureHint: "\"faster\", \"ship it\"",
         patterns: [
           { label: "Green-lights ('yes', 'do it', 'continue')", count: 21, color: "var(--chart-1)" },
           { label: "Shipping ('commit', 'push', 'ship it')", count: 19, color: "var(--chart-2)" },
@@ -379,6 +462,7 @@
         { name: "call_mcp_tool", count: 249, desc: "Chrome DevTools & Kody" },
         { name: "webview_browser", count: 137, desc: "Visual verification" }
       ],
+      topLanguage: { name: "TypeScript", ext: ".ts", count: 1894, pct: 67.6 },
       fileExts: [
         { ext: ".ts", count: 1894, pct: 67.6, color: "var(--chart-1)" },
         { ext: ".md", count: 304, pct: 10.9, color: "var(--chart-2)" },
@@ -401,6 +485,9 @@
         totalSubagents: 22,
         browserCount: 14,
         selfCount: 8,
+        totalMcpCalls: 249,
+        mcpBadge: "23 cron runs",
+        skillsNote: "Highlights: you even created a custom ship-it skill modeled directly on your own sessions.",
         browserRoles: [
           "3D Basketball Visual & Perf Tester",
           "Chromium JS-Framework-Benchmark Runner",
@@ -438,6 +525,21 @@
         ]
       }
     };
+    /* WRAPPED_DATA_END */
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Hydrate header & footer from DATA
+    document.getElementById("header-title").textContent = `Antigravity Wrapped ${DATA.year}`;
+    document.getElementById("header-period").textContent = DATA.period.replace(`, ${DATA.year}`, "");
+    document.getElementById("header-meta").textContent = `${DATA.handle} · ${DATA.totalSessions} sessions · ${DATA.totalSteps.toLocaleString()} steps · ${DATA.tokens.totalM} tokens`;
+    document.getElementById("footer-meta").textContent = `Generated from local Antigravity transcripts (${DATA.period} · ${DATA.timezone})`;
 
     const SLIDES = [
       { id: "overview", label: "Big Picture", render: renderOverviewSlide },
@@ -469,8 +571,39 @@
     const savedTheme = (() => { try { return localStorage.getItem("ag-wrapped-theme"); } catch { return null; } })();
     applyTheme(savedTheme || "dark");
     themeToggleBtn.addEventListener("click", () => {
-      const next = document.documentElement.classList.contains("light") ? "dark" : "light";
-      applyTheme(next);
+      applyTheme(document.documentElement.classList.contains("light") ? "dark" : "light");
+    });
+
+    // Make Your Own modal handlers
+    const diyModal = document.getElementById("diy-modal");
+    function openDiyModal() { diyModal.classList.remove("hidden"); }
+    function closeDiyModal() { diyModal.classList.add("hidden"); }
+    document.getElementById("open-diy-modal").addEventListener("click", openDiyModal);
+    document.getElementById("footer-diy-btn").addEventListener("click", openDiyModal);
+    document.getElementById("close-diy-modal").addEventListener("click", closeDiyModal);
+    document.getElementById("close-diy-footer").addEventListener("click", closeDiyModal);
+    document.getElementById("diy-backdrop").addEventListener("click", closeDiyModal);
+
+    async function copyText(text, btn, idleLabel) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = idleLabel; }, 1800);
+    }
+
+    document.getElementById("copy-prompt-btn").addEventListener("click", (e) => {
+      copyText(document.getElementById("diy-prompt-text").textContent.trim(), e.currentTarget, "Copy Prompt");
+    });
+    document.getElementById("copy-cli-btn").addEventListener("click", (e) => {
+      copyText(document.getElementById("diy-cli-text").textContent.trim(), e.currentTarget, "Copy Commands");
     });
 
     function cardShell(title, subtitle, bodyHtml, extraClass = "") {
@@ -478,10 +611,8 @@
         <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-7 space-y-5 shadow-sm ${extraClass}">
           ${title ? `
             <div class="space-y-1">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <h2 class="text-xl sm:text-2xl font-bold tracking-tight">${title}</h2>
-              </div>
-              ${subtitle ? `<p class="text-sm text-[var(--muted-foreground)]">${subtitle}</p>` : ""}
+              <h2 class="text-xl sm:text-2xl font-bold tracking-tight">${esc(title)}</h2>
+              ${subtitle ? `<p class="text-sm text-[var(--muted-foreground)]">${esc(subtitle)}</p>` : ""}
             </div>
           ` : ""}
           ${bodyHtml}
@@ -491,11 +622,16 @@
 
     function renderOverviewSlide() {
       const kpis = [
-        { label: "Total Sessions", value: "40", sub: "17 main + 22 subagents + 1 quick" },
-        { label: "Agent Steps", value: "9,222", sub: "3,111 model turns executed" },
-        { label: "Tool Calls", value: "5,463", sub: "24.8 tool calls per prompt" },
-        { label: "Active Agent Time", value: "18.3h", sub: "1,095 active minutes · 15 days" }
+        { label: "Total Sessions", value: DATA.totalSessions.toLocaleString(), sub: `${DATA.mainConvs} main + ${DATA.subagentRuns} subagents${DATA.quickLookups ? ` + ${DATA.quickLookups} quick` : ""}` },
+        { label: "Agent Steps", value: DATA.totalSteps.toLocaleString(), sub: `${DATA.modelTurns.toLocaleString()} model turns executed` },
+        { label: "Tool Calls", value: DATA.toolCalls.toLocaleString(), sub: `${DATA.toolCallsPerPrompt} tool calls per prompt` },
+        { label: "Active Agent Time", value: `${DATA.activeHours}h`, sub: `${DATA.activeMinutes.toLocaleString()} active minutes · ${DATA.activeDays} days` }
       ];
+
+      const totalTok = Math.max(1, DATA.tokens.cacheRead + DATA.tokens.uncachedInput + DATA.tokens.output);
+      const cachePct = (DATA.tokens.cacheRead / totalTok) * 100;
+      const inPct = (DATA.tokens.uncachedInput / totalTok) * 100;
+      const outPct = Math.max(0.5, (DATA.tokens.output / totalTok) * 100);
 
       return cardShell(
         null,
@@ -505,28 +641,26 @@
             <div class="flex flex-wrap items-start justify-between gap-4">
               <div class="space-y-2 max-w-2xl">
                 <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">
-                  2026 USAGE REPORT · ${DATA.period}
+                  ${DATA.year} USAGE REPORT · ${esc(DATA.period)}
                 </span>
                 <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-                  You processed <span style="color: var(--chart-1)">${DATA.tokens.totalM}</span> tokens and shipped at 24.8× leverage.
+                  You processed <span style="color: var(--chart-1)">${esc(DATA.tokens.totalM)}</span> tokens and shipped at ${DATA.toolCallsPerPrompt}× leverage.
                 </h2>
-                <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
-                  From Angular compiler internals and TanStack Start packages to inventing an AI-native UI framework from scratch and automating X/Twitter scouting for <span class="text-[var(--foreground)] font-medium">@BrandonRobertsDev</span> — here is your year in Antigravity.
-                </p>
+                <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">${esc(DATA.heroSubtitle)}</p>
               </div>
               <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-4 py-3 text-right shrink-0">
-                <div class="text-xs text-[var(--muted-foreground)]">Current Streak</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Longest Streak</div>
                 <div class="text-2xl font-extrabold tabular-nums" style="color: var(--success)">${DATA.longestStreak} days</div>
-                <div class="text-xs text-[var(--muted-foreground)]">${DATA.streakRange}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${esc(DATA.streakRange)}</div>
               </div>
             </div>
 
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
               ${kpis.map((k, idx) => `
                 <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-4 space-y-1">
-                  <div class="text-xs text-[var(--muted-foreground)]">${k.label}</div>
-                  <div class="text-2xl sm:text-3xl font-extrabold tabular-nums" style="color: var(--chart-${idx + 1})">${k.value}</div>
-                  <div class="text-xs text-[var(--muted-foreground)]">${k.sub}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${esc(k.label)}</div>
+                  <div class="text-2xl sm:text-3xl font-extrabold tabular-nums" style="color: var(--chart-${idx + 1})">${esc(k.value)}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${esc(k.sub)}</div>
                 </div>
               `).join("")}
             </div>
@@ -539,25 +673,25 @@
                 </span>
               </div>
               <div class="w-full h-3.5 rounded-full overflow-hidden flex bg-[var(--card)] border border-[var(--card-border)]">
-                <div style="width: 94.5%; background: var(--chart-1)" title="Cache read tokens: 573.4M"></div>
-                <div style="width: 5.0%; background: var(--chart-2)" title="Uncached input tokens: 30.4M"></div>
-                <div style="width: 0.5%; background: var(--chart-3)" title="Output tokens: 2.96M"></div>
+                <div style="width: ${cachePct.toFixed(1)}%; background: var(--chart-1)" title="Cache read tokens: ${esc(DATA.tokens.cacheReadM)}"></div>
+                <div style="width: ${inPct.toFixed(1)}%; background: var(--chart-2)" title="Uncached input tokens: ${esc(DATA.tokens.uncachedInputM)}"></div>
+                <div style="width: ${outPct.toFixed(1)}%; background: var(--chart-3)" title="Output tokens: ${esc(DATA.tokens.outputM)}"></div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                 <div class="flex items-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: var(--chart-1)"></span>
                   <span class="text-[var(--muted-foreground)]">Cache Read:</span>
-                  <span class="font-mono font-semibold tabular-nums">${DATA.tokens.cacheReadM}</span>
+                  <span class="font-mono font-semibold tabular-nums">${esc(DATA.tokens.cacheReadM)}</span>
                 </div>
                 <div class="flex items-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: var(--chart-2)"></span>
                   <span class="text-[var(--muted-foreground)]">Fresh Input:</span>
-                  <span class="font-mono font-semibold tabular-nums">${DATA.tokens.uncachedInputM}</span>
+                  <span class="font-mono font-semibold tabular-nums">${esc(DATA.tokens.uncachedInputM)}</span>
                 </div>
                 <div class="flex items-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: var(--chart-3)"></span>
                   <span class="text-[var(--muted-foreground)]">Generated Output:</span>
-                  <span class="font-mono font-semibold tabular-nums">${DATA.tokens.outputM}</span>
+                  <span class="font-mono font-semibold tabular-nums">${esc(DATA.tokens.outputM)}</span>
                 </div>
               </div>
             </div>
@@ -567,32 +701,33 @@
     }
 
     function renderProjectsSlide() {
-      const maxSteps = Math.max(...DATA.projects.map(p => p.steps));
+      const projects = DATA.projects || [];
+      const maxSteps = Math.max(1, ...projects.map(p => p.steps));
       return cardShell(
         "Your Top Projects",
-        "AnalogJS and Lattice UI drove 82% of all main-session engineering steps.",
+        DATA.projectsSubtitle,
         `
           <div class="space-y-3">
-            ${DATA.projects.map((p, i) => {
+            ${projects.map((p, i) => {
               const pct = Math.max(6, Math.round((p.steps / maxSteps) * 100));
               return `
                 <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-4 space-y-2.5">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
                       <span class="text-sm font-mono font-bold text-[var(--muted-foreground)] w-6">#${i + 1}</span>
-                      <span class="text-base font-bold truncate">${p.name}</span>
-                      <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">${p.tag}</span>
+                      <span class="text-base font-bold truncate">${esc(p.name)}</span>
+                      <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">${esc(p.tag)}</span>
                     </div>
                     <div class="flex items-center gap-3 text-xs font-mono tabular-nums text-[var(--muted-foreground)]">
                       <span><strong class="text-[var(--foreground)]">${p.steps.toLocaleString()}</strong> steps</span>
                       <span><strong class="text-[var(--foreground)]">${p.tools.toLocaleString()}</strong> tools</span>
-                      <span><strong class="text-[var(--foreground)]">${p.tokensM}M</strong> tok</span>
+                      <span><strong class="text-[var(--foreground)]">${esc(p.tokensM)}</strong> tok</span>
                     </div>
                   </div>
                   <div class="w-full h-2.5 rounded-full bg-[var(--card)] overflow-hidden">
                     <div class="h-full rounded-full bar-fill" style="width: ${pct}%; background: ${p.color}"></div>
                   </div>
-                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${p.highlights}</p>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(p.highlights)}</p>
                 </div>
               `;
             }).join("")}
@@ -602,27 +737,29 @@
     }
 
     function renderMarathonsSlide() {
+      const marathons = DATA.marathons || [];
+      const marathonSteps = marathons.reduce((s, m) => s + m.steps, 0);
       return cardShell(
         "Your Top Marathon Sessions",
-        "These 3 deep-work threads alone accounted for 5,993 steps and 444.1M tokens.",
+        `Your top ${marathons.length} deep-work threads accounted for ${marathonSteps.toLocaleString()} steps.`,
         `
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            ${DATA.marathons.map((m, idx) => `
+            ${marathons.map((m, idx) => `
               <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-4 flex flex-col justify-between gap-4">
                 <div class="space-y-3">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-md text-[var(--primary-foreground)]" style="background: var(--chart-${idx + 1})">${m.rank} MARATHON</span>
-                    <span class="text-xs text-[var(--muted-foreground)]">${m.dates}</span>
+                    <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-md text-[var(--primary-foreground)]" style="background: var(--chart-${(idx % 6) + 1})">${esc(m.rank)} MARATHON</span>
+                    <span class="text-xs text-[var(--muted-foreground)]">${esc(m.dates)}</span>
                   </div>
                   <div>
-                    <h3 class="text-base font-bold leading-snug">${m.title}</h3>
-                    <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${m.project}</div>
+                    <h3 class="text-base font-bold leading-snug">${esc(m.title)}</h3>
+                    <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${esc(m.project)}</div>
                   </div>
                   <div class="rounded-lg border border-[var(--card-border)] bg-[var(--card)] px-3 py-2 text-xs">
                     <div class="text-[var(--muted-foreground)] mb-0.5">Opening prompt:</div>
-                    <div class="font-mono text-[var(--foreground)] break-words">"${m.openingPrompt}"</div>
+                    <div class="font-mono text-[var(--foreground)] break-words">"${esc(m.openingPrompt)}"</div>
                   </div>
-                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${m.story}</p>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(m.story)}</p>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 pt-3 border-t border-[var(--card-border)] text-xs">
@@ -632,11 +769,11 @@
                   </div>
                   <div>
                     <div class="text-[var(--muted-foreground)]">Tokens</div>
-                    <div class="font-mono font-bold tabular-nums text-sm">${m.tokensM}</div>
+                    <div class="font-mono font-bold tabular-nums text-sm">${esc(m.tokensM)}</div>
                   </div>
                   <div>
                     <div class="text-[var(--muted-foreground)]">Active Time</div>
-                    <div class="font-mono font-semibold tabular-nums">${m.activeTime}</div>
+                    <div class="font-mono font-semibold tabular-nums">${esc(m.activeTime)}</div>
                   </div>
                   <div>
                     <div class="text-[var(--muted-foreground)]">Subagents</div>
@@ -652,20 +789,24 @@
 
     function renderRhythmSlide() {
       const isPrompts = clockMetric === "prompts";
-      const maxVal = Math.max(...DATA.hours.map(h => isPrompts ? h.prompts : h.steps));
-      const maxDay = Math.max(...DATA.weekdays.map(w => w.steps));
-      const maxTimeline = Math.max(...DATA.dailyTimeline.map(d => d.steps));
+      const hours = DATA.hours || [];
+      const maxVal = Math.max(1, ...hours.map(h => isPrompts ? h.prompts : h.steps));
+      const maxDay = Math.max(1, ...DATA.weekdays.map(w => w.steps));
+      const timeline = DATA.dailyTimeline || [];
+      const maxTimeline = Math.max(1, ...timeline.map(d => d.steps));
+      const firstDateLabel = timeline.length ? timeline[0].d : "";
+      const lastDateLabel = timeline.length ? timeline[timeline.length - 1].d : "";
 
       return cardShell(
         "Your Coding Clock & Cadence",
-        "The Afternoon Accelerator: 52.3% of all activity happens between 12 PM and 4 PM CT — with zero overnight 2 AM sessions and zero Saturdays.",
+        DATA.rhythmSubtitle,
         `
           <div class="space-y-5">
             <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-4 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <div class="text-sm font-semibold">Activity by Hour of Day (Central Time)</div>
-                  <div class="text-xs text-[var(--muted-foreground)]">Peak hour: <strong class="text-[var(--foreground)]">2:00 PM</strong> (1,652 steps · 38 prompts)</div>
+                  <div class="text-sm font-semibold">Activity by Hour of Day (${esc(DATA.timezone)})</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Peak hour: <strong class="text-[var(--foreground)]">${esc(DATA.peakHour.label)}</strong> (${DATA.peakHour.steps.toLocaleString()} steps · ${DATA.peakHour.prompts} prompts)</div>
                 </div>
                 <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 text-xs">
                   <button type="button" data-clock-metric="steps" class="clock-toggle px-2.5 py-1 rounded-md font-medium cursor-pointer ${!isPrompts ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">Steps</button>
@@ -674,22 +815,22 @@
               </div>
 
               <div class="w-full overflow-x-auto pt-2">
-                <div class="min-w-[520px] grid gap-1.5 items-end h-44" style="grid-template-columns: repeat(16, minmax(0, 1fr));">
-                  ${DATA.hours.map(h => {
+                <div class="min-w-[520px] grid gap-1.5 items-end h-44" style="grid-template-columns: repeat(${Math.max(1, hours.length)}, minmax(0, 1fr));">
+                  ${hours.map(h => {
                     const val = isPrompts ? h.prompts : h.steps;
-                    const pct = Math.max(4, Math.round((val / maxVal) * 100));
-                    const isPeak = h.h === 14;
+                    const pct = val === 0 ? 2 : Math.max(4, Math.round((val / maxVal) * 100));
+                    const isPeak = h.h === DATA.peakHour.h;
                     return `
                       <div class="flex flex-col items-center gap-1.5 h-full justify-end">
-                        <div class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]">${val > 0 && (isPeak || isPrompts || val >= 700) ? (val >= 1000 ? (val/1000).toFixed(1) + 'k' : val) : ''}</div>
+                        <div class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]">${val > 0 && (isPeak || isPrompts || val >= maxVal * 0.42) ? (val >= 1000 ? (val / 1000).toFixed(1) + 'k' : val) : ''}</div>
                         <div class="w-full flex-1 flex items-end">
                           <div
                             class="w-full rounded-t-md bar-fill"
-                            style="height: ${pct}%; background: ${isPeak ? 'var(--chart-1)' : (h.h >= 12 && h.h <= 15 ? 'var(--chart-2)' : 'var(--chart-4)')}; opacity: ${isPeak ? '1' : '0.82'}"
-                            title="${h.label}: ${h.steps} steps, ${h.prompts} prompts">
+                            style="height: ${pct}%; background: ${isPeak ? 'var(--chart-1)' : (val >= maxVal * 0.5 ? 'var(--chart-2)' : 'var(--chart-4)')}; opacity: ${isPeak ? '1' : '0.82'}"
+                            title="${esc(h.label)}: ${h.steps.toLocaleString()} steps, ${h.prompts} prompts">
                           </div>
                         </div>
-                        <div class="text-xs font-mono ${isPeak ? 'font-bold text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}">${h.label}</div>
+                        <div class="text-xs font-mono ${isPeak ? 'font-bold text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}">${esc(h.label)}</div>
                       </div>
                     `;
                   }).join("")}
@@ -701,16 +842,16 @@
               <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-4 space-y-3">
                 <div class="flex items-center justify-between">
                   <div class="text-sm font-semibold">Power Days of the Week</div>
-                  <span class="text-xs text-[var(--muted-foreground)]">Best: <strong class="text-[var(--foreground)]">Thursday</strong></span>
+                  <span class="text-xs text-[var(--muted-foreground)]">Best: <strong class="text-[var(--foreground)]">${esc(DATA.powerDayFull)}</strong></span>
                 </div>
                 <div class="space-y-2">
                   ${DATA.weekdays.map(w => {
                     const pct = w.steps === 0 ? 0 : Math.max(4, Math.round((w.steps / maxDay) * 100));
                     return `
                       <div class="flex items-center gap-3 text-xs">
-                        <span class="w-8 font-mono font-semibold text-[var(--muted-foreground)]">${w.day}</span>
+                        <span class="w-8 font-mono font-semibold text-[var(--muted-foreground)]">${esc(w.day)}</span>
                         <div class="flex-1 h-2.5 rounded-full bg-[var(--card)] overflow-hidden">
-                          <div class="h-full rounded-full" style="width: ${pct}%; background: ${w.day === 'Thu' ? 'var(--chart-1)' : 'var(--chart-3)'}"></div>
+                          <div class="h-full rounded-full" style="width: ${pct}%; background: ${w.day === DATA.powerDay ? 'var(--chart-1)' : 'var(--chart-3)'}"></div>
                         </div>
                         <span class="w-14 text-right font-mono tabular-nums text-[var(--foreground)]">${w.steps === 0 ? 'Rest' : w.steps.toLocaleString()}</span>
                       </div>
@@ -721,25 +862,24 @@
 
               <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-4 space-y-3">
                 <div class="flex items-center justify-between">
-                  <div class="text-sm font-semibold">15 Active Days Timeline</div>
-                  <span class="text-xs text-[var(--muted-foreground)]">Peak: <strong class="text-[var(--foreground)]">Dec 3 (2,531)</strong></span>
+                  <div class="text-sm font-semibold">${DATA.activeDays} Active Days Timeline</div>
+                  <span class="text-xs text-[var(--muted-foreground)]">Peak: <strong class="text-[var(--foreground)]">${esc(DATA.busiestDay.date)} (${DATA.busiestDay.steps.toLocaleString()})</strong></span>
                 </div>
-                <div class="grid gap-1 items-end h-28 pt-2" style="grid-template-columns: repeat(15, minmax(0, 1fr));">
-                  ${DATA.dailyTimeline.map(d => {
+                <div class="grid gap-1 items-end h-28 pt-2" style="grid-template-columns: repeat(${Math.max(1, timeline.length)}, minmax(0, 1fr));">
+                  ${timeline.map(d => {
                     const pct = Math.max(6, Math.round((d.steps / maxTimeline) * 100));
-                    const isStreak = ["Dec 6", "Dec 7", "Dec 8", "Dec 9", "Dec 10", "Dec 11"].includes(d.d);
-                    const isPeak = d.d === "Dec 3";
+                    const isPeak = d.d === DATA.busiestDay.date;
                     return `
-                      <div class="flex flex-col items-center h-full justify-end" title="${d.d}: ${d.steps.toLocaleString()} steps">
-                        <div class="w-full rounded-t" style="height: ${pct}%; background: ${isPeak ? 'var(--chart-1)' : isStreak ? 'var(--success)' : 'var(--chart-2)'}"></div>
+                      <div class="flex flex-col items-center h-full justify-end" title="${esc(d.d)}: ${d.steps.toLocaleString()} steps">
+                        <div class="w-full rounded-t" style="height: ${pct}%; background: ${isPeak ? 'var(--chart-1)' : d.streak ? 'var(--success)' : 'var(--chart-2)'}"></div>
                       </div>
                     `;
                   }).join("")}
                 </div>
                 <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-                  <span>Oct 2</span>
-                  <span>Nov 30 – Dec 3 Surge</span>
-                  <span style="color: var(--success)" class="font-medium">6-day streak → Dec 11</span>
+                  <span>${esc(firstDateLabel)}</span>
+                  <span style="color: var(--success)" class="font-medium">${DATA.longestStreak}-day best streak</span>
+                  <span>${esc(lastDateLabel)}</span>
                 </div>
               </div>
             </div>
@@ -752,7 +892,7 @@
       const dna = DATA.promptDna;
       return cardShell(
         "Your Prompting DNA",
-        "Ultra-terse, decisive, high-leverage. You don't write essays — you steer agents with surgical 5-word commands.",
+        DATA.promptSubtitle,
         `
           <div class="space-y-5">
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -764,7 +904,7 @@
               <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-4">
                 <div class="text-xs text-[var(--muted-foreground)]">5 Words or Fewer</div>
                 <div class="text-2xl sm:text-3xl font-extrabold tabular-nums mt-1" style="color: var(--chart-2)">${dna.shortPct}%</div>
-                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${dna.shortCount} of 220 prompts</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${dna.shortCount} of ${DATA.interactivePrompts} prompts</div>
               </div>
               <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-4">
                 <div class="text-xs text-[var(--muted-foreground)]">1-Word Commands</div>
@@ -773,7 +913,7 @@
               </div>
               <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-4">
                 <div class="text-xs text-[var(--muted-foreground)]">Leverage Ratio</div>
-                <div class="text-2xl sm:text-3xl font-extrabold tabular-nums mt-1" style="color: var(--chart-4)">24.8×</div>
+                <div class="text-2xl sm:text-3xl font-extrabold tabular-nums mt-1" style="color: var(--chart-4)">${DATA.toolCallsPerPrompt}×</div>
                 <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Tool calls per prompt</div>
               </div>
             </div>
@@ -785,7 +925,7 @@
                   <div class="flex items-center justify-between gap-2 rounded-lg border border-[var(--card-border)] bg-[var(--card)] px-3 py-2 text-xs">
                     <div class="flex items-center gap-2 min-w-0">
                       <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: ${p.color}"></span>
-                      <span class="truncate">${p.label}</span>
+                      <span class="truncate">${esc(p.label)}</span>
                     </div>
                     <span class="font-mono font-bold tabular-nums shrink-0">${p.count}×</span>
                   </div>
@@ -793,48 +933,49 @@
               </div>
             </div>
 
-            <div class="space-y-2.5">
-              <div class="text-sm font-semibold">Prompt Hall of Fame (Actual Transcript Quotes)</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                ${dna.quotes.map(q => `
-                  <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-3.5 space-y-1.5">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">${q.badge}</span>
+            ${dna.quotes && dna.quotes.length ? `
+              <div class="space-y-2.5">
+                <div class="text-sm font-semibold">Prompt Hall of Fame</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  ${dna.quotes.map(q => `
+                    <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-3.5 space-y-1.5">
+                      <span class="inline-block text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">${esc(q.badge)}</span>
+                      <div class="text-sm font-mono font-semibold text-[var(--foreground)] break-words">"${esc(q.quote)}"</div>
+                      <div class="text-xs text-[var(--muted-foreground)]">${esc(q.context)}</div>
                     </div>
-                    <div class="text-sm font-mono font-semibold text-[var(--foreground)]">"${q.quote}"</div>
-                    <div class="text-xs text-[var(--muted-foreground)]">${q.context}</div>
-                  </div>
-                `).join("")}
+                  `).join("")}
+                </div>
               </div>
-            </div>
+            ` : ""}
           </div>
         `
       );
     }
 
     function renderStackSlide() {
-      const maxTool = DATA.tools[0].count;
+      const tools = DATA.tools || [];
+      const maxTool = Math.max(1, ...(tools.map(t => t.count)));
       return cardShell(
         "Your Models, Tools & Tech Stack",
-        "Gemini 4 Neon (High) carried 64.8% of turns, TypeScript claimed 67.6% of file operations, and pnpm + git ruled your terminal.",
+        DATA.stackSubtitle,
         `
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-4 space-y-3">
               <div class="flex items-center justify-between">
-                <div class="text-sm font-semibold">Model Roster (3,111 Turns)</div>
-                <span class="text-xs text-[var(--muted-foreground)]">6 models used</span>
+                <div class="text-sm font-semibold">Model Roster (${DATA.modelTurns.toLocaleString()} Turns)</div>
+                <span class="text-xs text-[var(--muted-foreground)]">${DATA.models.length} models used</span>
               </div>
               <div class="space-y-3">
                 ${DATA.models.map(m => `
                   <div class="space-y-1">
                     <div class="flex items-center justify-between gap-2 text-xs">
-                      <span class="font-semibold truncate">${m.name}</span>
+                      <span class="font-semibold truncate">${esc(m.name)}</span>
                       <span class="font-mono tabular-nums text-[var(--muted-foreground)] shrink-0">${m.turns.toLocaleString()} (${m.pct}%)</span>
                     </div>
                     <div class="w-full h-2 rounded-full bg-[var(--card)] overflow-hidden">
                       <div class="h-full rounded-full" style="width: ${Math.max(2, m.pct)}%; background: ${m.color}"></div>
                     </div>
-                    <div class="text-xs text-[var(--muted-foreground)]">${m.note}</div>
+                    ${m.note ? `<div class="text-xs text-[var(--muted-foreground)]">${esc(m.note)}</div>` : ""}
                   </div>
                 `).join("")}
               </div>
@@ -844,9 +985,9 @@
               <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-4 space-y-2.5">
                 <div class="text-sm font-semibold">Most-Used Agent Tools</div>
                 <div class="space-y-2">
-                  ${DATA.tools.slice(0, 6).map((t, i) => `
+                  ${tools.slice(0, 6).map((t, i) => `
                     <div class="flex items-center gap-2.5 text-xs">
-                      <span class="font-mono font-medium w-40 truncate">${t.name}</span>
+                      <span class="font-mono font-medium w-40 truncate">${esc(t.name)}</span>
                       <div class="flex-1 h-2 rounded-full bg-[var(--card)] overflow-hidden">
                         <div class="h-full rounded-full" style="width: ${Math.round((t.count / maxTool) * 100)}%; background: var(--chart-${(i % 6) + 1})"></div>
                       </div>
@@ -859,18 +1000,18 @@
               <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-4 space-y-3">
                 <div class="flex items-center justify-between">
                   <div class="text-sm font-semibold">File Types Touched</div>
-                  <span class="text-xs font-mono text-[var(--muted-foreground)]">.ts = 67.6%</span>
+                  <span class="text-xs font-mono text-[var(--muted-foreground)]">${esc(DATA.topLanguage.ext)} = ${DATA.topLanguage.pct}%</span>
                 </div>
                 <div class="w-full h-3 rounded-full overflow-hidden flex bg-[var(--card)]">
                   ${DATA.fileExts.map(f => `
-                    <div style="width: ${f.pct}%; background: ${f.color}" title="${f.ext}: ${f.count} ops (${f.pct}%)"></div>
+                    <div style="width: ${f.pct}%; background: ${f.color}" title="${esc(f.ext)}: ${f.count} ops (${f.pct}%)"></div>
                   `).join("")}
                 </div>
                 <div class="flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
                   ${DATA.fileExts.map(f => `
                     <span class="inline-flex items-center gap-1.5">
                       <span class="w-2 h-2 rounded-full" style="background: ${f.color}"></span>
-                      <span class="font-mono font-semibold">${f.ext}</span>
+                      <span class="font-mono font-semibold">${esc(f.ext)}</span>
                       <span class="text-[var(--muted-foreground)] tabular-nums">${f.count.toLocaleString()}</span>
                     </span>
                   `).join("")}
@@ -882,7 +1023,7 @@
                 <div class="flex flex-wrap gap-2">
                   ${DATA.shellBins.map(b => `
                     <span class="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--card)]">
-                      <strong class="text-[var(--foreground)]">${b.cmd}</strong>
+                      <strong class="text-[var(--foreground)]">${esc(b.cmd)}</strong>
                       <span class="text-[var(--muted-foreground)] tabular-nums">${b.count}</span>
                     </span>
                   `).join("")}
@@ -898,7 +1039,7 @@
       const f = DATA.fleet;
       return cardShell(
         "Your Agent Fleet, MCPs & Skills",
-        "You didn't just chat with one agent — you orchestrated 22 specialist subagents, 249 MCP tool calls, and 23 automated X/Twitter scouting runs.",
+        DATA.fleetSubtitle,
         `
           <div class="space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -907,24 +1048,24 @@
                   <div class="text-sm font-semibold">Browser Subagents</div>
                   <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)]">${f.browserCount} dispatched</span>
                 </div>
-                <p class="text-xs text-[var(--muted-foreground)]">Live Chromium benchmarks, visual parity diffs, 3D basketball & Linear battle-testing, and X scouting.</p>
+                <p class="text-xs text-[var(--muted-foreground)]">Live browser verification, visual comparisons, benchmarks, and web automation.</p>
                 <div class="flex flex-wrap gap-1.5">
-                  ${f.browserRoles.map(r => `
-                    <span class="text-xs px-2.5 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--card)]">${r}</span>
-                  `).join("")}
+                  ${f.browserRoles.length ? f.browserRoles.map(r => `
+                    <span class="text-xs px-2.5 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--card)]">${esc(r)}</span>
+                  `).join("") : `<span class="text-xs text-[var(--muted-foreground)]">No browser subagents dispatched yet.</span>`}
                 </div>
               </div>
 
               <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-4 space-y-3">
                 <div class="flex items-center justify-between">
-                  <div class="text-sm font-semibold">Parallel Specialist Engineers</div>
+                  <div class="text-sm font-semibold">Specialist Subagents</div>
                   <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)]">${f.selfCount} dispatched</span>
                 </div>
-                <p class="text-xs text-[var(--muted-foreground)]">Triggered by prompts like "1, 3 in parallel" and "all in parallel" during the Dec 3 Lattice UI sprint.</p>
+                <p class="text-xs text-[var(--muted-foreground)]">Parallel engineering, research, and specialist worker agents.</p>
                 <div class="flex flex-wrap gap-1.5">
-                  ${f.selfRoles.map(r => `
-                    <span class="text-xs px-2.5 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--card)]">${r}</span>
-                  `).join("")}
+                  ${f.selfRoles.length ? f.selfRoles.map(r => `
+                    <span class="text-xs px-2.5 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--card)]">${esc(r)}</span>
+                  `).join("") : `<span class="text-xs text-[var(--muted-foreground)]">No specialist subagents dispatched yet.</span>`}
                 </div>
               </div>
             </div>
@@ -932,35 +1073,35 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-4 space-y-3">
                 <div class="flex items-center justify-between">
-                  <div class="text-sm font-semibold">MCP Integrations (249 calls)</div>
-                  <span class="text-xs text-[var(--muted-foreground)]">23 cron runs</span>
+                  <div class="text-sm font-semibold">MCP Integrations (${f.totalMcpCalls.toLocaleString()} calls)</div>
+                  ${f.mcpBadge ? `<span class="text-xs text-[var(--muted-foreground)]">${esc(f.mcpBadge)}</span>` : ""}
                 </div>
                 <div class="space-y-2.5">
-                  ${f.mcpServers.map((s, idx) => `
+                  ${f.mcpServers.length ? f.mcpServers.map((s, idx) => `
                     <div class="rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-3 space-y-1">
                       <div class="flex items-center justify-between text-xs">
-                        <span class="font-mono font-bold">${s.name}</span>
-                        <span class="font-mono font-semibold tabular-nums" style="color: var(--chart-${idx + 1})">${s.calls} calls</span>
+                        <span class="font-mono font-bold">${esc(s.name)}</span>
+                        <span class="font-mono font-semibold tabular-nums" style="color: var(--chart-${(idx % 6) + 1})">${s.calls.toLocaleString()} calls</span>
                       </div>
-                      <div class="text-xs text-[var(--muted-foreground)]">${s.detail}</div>
+                      <div class="text-xs text-[var(--muted-foreground)]">${esc(s.detail)}</div>
                     </div>
-                  `).join("")}
+                  `).join("") : `<div class="text-xs text-[var(--muted-foreground)]">No MCP tool calls recorded in this period.</div>`}
                 </div>
               </div>
 
               <div class="rounded-xl border border-[var(--card-border)] bg-[var(--background)] p-4 space-y-3">
                 <div class="flex items-center justify-between">
                   <div class="text-sm font-semibold">Skills Activated</div>
-                  <span class="text-xs text-[var(--muted-foreground)]">14 unique skills</span>
+                  <span class="text-xs text-[var(--muted-foreground)]">${f.skills.length} unique skills</span>
                 </div>
-                <p class="text-xs text-[var(--muted-foreground)]">Highlights: you even created a custom <code class="font-mono text-[var(--code-foreground)]">ship-it</code> skill modeled directly on your own sessions.</p>
+                ${f.skillsNote ? `<p class="text-xs text-[var(--muted-foreground)]">${esc(f.skillsNote)}</p>` : ""}
                 <div class="flex flex-wrap gap-1.5">
-                  ${f.skills.map(sk => `
+                  ${f.skills.length ? f.skills.map(sk => `
                     <span class="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--card)]">
-                      <span>${sk.name}</span>
+                      <span>${esc(sk.name)}</span>
                       <span class="text-[var(--muted-foreground)]">${sk.count}×</span>
                     </span>
-                  `).join("")}
+                  `).join("") : `<span class="text-xs text-[var(--muted-foreground)]">No custom skills loaded yet.</span>`}
                 </div>
               </div>
             </div>
@@ -970,6 +1111,10 @@
     }
 
     function renderArchetypeSlide() {
+      const topProj = DATA.projects[0] || { name: "General", steps: 0 };
+      const topMarathon = DATA.marathons[0] || { title: "Top Session", steps: 0 };
+      const topModel = DATA.models[0] || { name: "Gemini", pct: 100 };
+
       return cardShell(
         null,
         null,
@@ -978,62 +1123,67 @@
             <div class="flex flex-wrap items-start justify-between gap-4">
               <div class="space-y-2 max-w-2xl">
                 <span class="inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]">
-                  YOUR 2026 ANTIGRAVITY ARCHETYPE
+                  YOUR ${DATA.year} ANTIGRAVITY ARCHETYPE
                 </span>
                 <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                  The High-Leverage Framework Architect
+                  ${esc(DATA.archetype.name)}
                 </h2>
                 <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
-                  You treat Antigravity like a full engineering org: concise 5-word directives, relentless benchmarking ("faster"), parallel subagent squads, custom repo skills, and autonomous browser verification — all packed neatly into focused afternoon sprints.
+                  ${esc(DATA.archetype.description)}
                 </p>
               </div>
-              <button id="copy-wrapped-btn" type="button" class="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-semibold transition-colors cursor-pointer shrink-0">
-                Copy Text Summary
-              </button>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button id="copy-wrapped-btn" type="button" class="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-semibold transition-colors cursor-pointer">
+                  Copy Text Summary
+                </button>
+                <button id="card-diy-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer">
+                  Make Your Own
+                </button>
+              </div>
             </div>
 
             <div class="rounded-2xl border-2 border-[var(--border)] bg-[var(--background)] p-5 sm:p-6 space-y-5">
               <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
                 <div class="flex items-center gap-2.5">
                   <span class="w-7 h-7 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] inline-flex items-center justify-center font-bold text-xs">AG</span>
-                  <span class="font-bold text-sm">ANTIGRAVITY WRAPPED · 2026</span>
+                  <span class="font-bold text-sm">ANTIGRAVITY WRAPPED · ${DATA.year}</span>
                 </div>
-                <span class="text-xs font-mono text-[var(--muted-foreground)]">@BrandonRobertsDev · Oct 2 – Dec 11</span>
+                <span class="text-xs font-mono text-[var(--muted-foreground)]">${esc(DATA.handle)} · ${esc(DATA.period.replace(`, ${DATA.year}`, ""))}</span>
               </div>
 
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <div>
                   <div class="text-xs text-[var(--muted-foreground)]">Tokens Processed</div>
-                  <div class="text-xl sm:text-2xl font-extrabold tabular-nums" style="color: var(--chart-1)">606.8M</div>
-                  <div class="text-xs text-[var(--muted-foreground)]">95.0% cached</div>
+                  <div class="text-xl sm:text-2xl font-extrabold tabular-nums" style="color: var(--chart-1)">${esc(DATA.tokens.totalM)}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${DATA.tokens.cacheHitRate}% cached</div>
                 </div>
                 <div>
                   <div class="text-xs text-[var(--muted-foreground)]">Tool Calls</div>
-                  <div class="text-xl sm:text-2xl font-extrabold tabular-nums" style="color: var(--chart-2)">5,463</div>
-                  <div class="text-xs text-[var(--muted-foreground)]">24.8 per prompt</div>
+                  <div class="text-xl sm:text-2xl font-extrabold tabular-nums" style="color: var(--chart-2)">${DATA.toolCalls.toLocaleString()}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${DATA.toolCallsPerPrompt} per prompt</div>
                 </div>
                 <div>
                   <div class="text-xs text-[var(--muted-foreground)]">Agent Fleet</div>
-                  <div class="text-xl sm:text-2xl font-extrabold tabular-nums" style="color: var(--chart-3)">40 runs</div>
-                  <div class="text-xs text-[var(--muted-foreground)]">22 subagents</div>
+                  <div class="text-xl sm:text-2xl font-extrabold tabular-nums" style="color: var(--chart-3)">${DATA.totalSessions} runs</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${DATA.subagentRuns} subagents</div>
                 </div>
                 <div>
-                  <div class="text-xs text-[var(--muted-foreground)]">Active Streak</div>
-                  <div class="text-xl sm:text-2xl font-extrabold tabular-nums" style="color: var(--success)">6 days</div>
-                  <div class="text-xs text-[var(--muted-foreground)]">Peak: 2 PM Thu</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Best Streak</div>
+                  <div class="text-xl sm:text-2xl font-extrabold tabular-nums" style="color: var(--success)">${DATA.longestStreak} days</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Peak: ${esc(DATA.peakHour.shortLabel)} ${esc(DATA.powerDay)}</div>
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-[var(--card-border)] text-xs">
                 <div class="space-y-1.5">
-                  <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">#1 Project</span><strong class="text-right">AnalogJS (3,716 steps)</strong></div>
-                  <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">#1 Marathon</span><strong class="text-right">Lattice UI (2,689 steps)</strong></div>
-                  <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">#1 Model</span><strong class="text-right">Gemini 4 Neon (64.8%)</strong></div>
+                  <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">#1 Project</span><strong class="text-right">${esc(topProj.name)} (${topProj.steps.toLocaleString()} steps)</strong></div>
+                  <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">#1 Marathon</span><strong class="text-right">${esc(topMarathon.title)} (${topMarathon.steps.toLocaleString()} steps)</strong></div>
+                  <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">#1 Model</span><strong class="text-right">${esc(topModel.name)} (${topModel.pct}%)</strong></div>
                 </div>
                 <div class="space-y-1.5">
-                  <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">#1 Language</span><strong class="text-right">TypeScript (1,894 ops)</strong></div>
-                  <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Median Prompt</span><strong class="text-right">5 words ("faster", "ship it")</strong></div>
-                  <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Automations</span><strong class="text-right">23 YouTube X Scout runs</strong></div>
+                  <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">#1 Language</span><strong class="text-right">${esc(DATA.topLanguage.name)} (${DATA.topLanguage.count.toLocaleString()} ops)</strong></div>
+                  <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Median Prompt</span><strong class="text-right">${DATA.promptDna.medianWords} words${DATA.promptDna.signatureHint ? ` (${esc(DATA.promptDna.signatureHint)})` : ""}</strong></div>
+                  <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Highlight</span><strong class="text-right">${esc(DATA.archetype.automationLabel)}</strong></div>
                 </div>
               </div>
             </div>
@@ -1043,18 +1193,22 @@
     }
 
     function getShareText() {
-      return [
-        "Antigravity Wrapped 2026 (Oct 2 – Dec 11)",
-        "Archetype: The High-Leverage Framework Architect",
-        "• 606.8M tokens processed (95.0% cache hit rate)",
-        "• 40 sessions (17 main + 22 subagents) · 9,222 steps · 5,463 tool calls",
-        "• #1 Project: AnalogJS (3,716 steps) | #2: Lattice UI (3,053 steps)",
-        "• #1 Marathon: Lattice UI Build (2,689 steps, 17 subagents)",
-        "• #1 Model: Gemini 4 Neon (High) (64.8%) | #1 Lang: TypeScript (67.6%)",
-        "• Prompting Style: 5-word median prompt · 24.8 tool calls per prompt",
-        "• Peak Flow: 2:00 PM CT · Power Day: Thursday · 6-day streak",
-        "https://brandonroberts.github.io/antigravity-wrapped-2026/"
-      ].join("\n");
+      const topProj = DATA.projects[0] || { name: "General", steps: 0 };
+      const topMarathon = DATA.marathons[0] || { title: "Top Session", steps: 0, subagents: 0 };
+      const topModel = DATA.models[0] || { name: "Gemini", pct: 100 };
+      const lines = [
+        `Antigravity Wrapped ${DATA.year} (${DATA.period})`,
+        `Archetype: ${DATA.archetype.name}`,
+        `• ${DATA.tokens.totalM} tokens processed (${DATA.tokens.cacheHitRate}% cache hit rate)`,
+        `• ${DATA.totalSessions} sessions (${DATA.mainConvs} main + ${DATA.subagentRuns} subagents) · ${DATA.totalSteps.toLocaleString()} steps · ${DATA.toolCalls.toLocaleString()} tool calls`,
+        `• #1 Project: ${topProj.name} (${topProj.steps.toLocaleString()} steps)`,
+        `• #1 Marathon: ${topMarathon.title} (${topMarathon.steps.toLocaleString()} steps)`,
+        `• #1 Model: ${topModel.name} (${topModel.pct}%) | #1 Lang: ${DATA.topLanguage.name} (${DATA.topLanguage.pct}%)`,
+        `• Prompting Style: ${DATA.promptDna.medianWords}-word median prompt · ${DATA.toolCallsPerPrompt} tool calls per prompt`,
+        `• Peak Flow: ${DATA.peakHour.label} · Power Day: ${DATA.powerDayFull} · ${DATA.longestStreak}-day streak`
+      ];
+      if (DATA.siteUrl) lines.push(DATA.siteUrl);
+      return lines.join("\n");
     }
 
     function bindInteractiveHandlers(root) {
@@ -1067,22 +1221,12 @@
 
       const copyBtn = root.querySelector("#copy-wrapped-btn");
       if (copyBtn) {
-        copyBtn.addEventListener("click", async () => {
-          const text = getShareText();
-          try {
-            await navigator.clipboard.writeText(text);
-            copyBtn.textContent = "Copied!";
-          } catch {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
-            copyBtn.textContent = "Copied!";
-          }
-          setTimeout(() => { copyBtn.textContent = "Copy Text Summary"; }, 1800);
-        });
+        copyBtn.addEventListener("click", () => copyText(getShareText(), copyBtn, "Copy Text Summary"));
+      }
+
+      const cardDiyBtn = root.querySelector("#card-diy-btn");
+      if (cardDiyBtn) {
+        cardDiyBtn.addEventListener("click", openDiyModal);
       }
     }
 
@@ -1161,19 +1305,10 @@
       }
     }
 
-    document.getElementById("mode-story").addEventListener("click", () => {
-      viewMode = "story";
-      render();
-    });
-    document.getElementById("mode-all").addEventListener("click", () => {
-      viewMode = "all";
-      render();
-    });
+    document.getElementById("mode-story").addEventListener("click", () => { viewMode = "story"; render(); });
+    document.getElementById("mode-all").addEventListener("click", () => { viewMode = "all"; render(); });
     document.getElementById("btn-prev").addEventListener("click", () => {
-      if (currentSlide > 0) {
-        currentSlide--;
-        render();
-      }
+      if (currentSlide > 0) { currentSlide--; render(); }
     });
     document.getElementById("btn-next").addEventListener("click", () => {
       currentSlide = (currentSlide + 1) % SLIDES.length;
@@ -1181,7 +1316,11 @@
     });
 
     window.addEventListener("keydown", (e) => {
-      if (viewMode !== "story") return;
+      if (e.key === "Escape" && !diyModal.classList.contains("hidden")) {
+        closeDiyModal();
+        return;
+      }
+      if (viewMode !== "story" || !diyModal.classList.contains("hidden")) return;
       if (e.key === "ArrowRight") {
         currentSlide = Math.min(SLIDES.length - 1, currentSlide + 1);
         render();
